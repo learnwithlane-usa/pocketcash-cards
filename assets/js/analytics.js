@@ -37,17 +37,25 @@ document.addEventListener('DOMContentLoaded', () => {
       // Auto-detect outbound destination conversions
       if (href.includes('ebay.us') || href.includes('ebay.com')) {
         const cardParent = el.closest('.card-item');
+        const isDirectStoreItem = href.includes('ebay.com/itm/') || href.includes('_ssn=pocketcash');
         if (cardParent) {
           const cardNum = cardParent.getAttribute('data-number') || '';
           const cardPlayer = cardParent.getAttribute('data-player') || cardParent.getAttribute('data-name') || '';
           const cardTeam = cardParent.getAttribute('data-team') || defaultSetTitle;
-          const isDirectStoreItem = href.includes('ebay.com/itm/') || href.includes('_ssn=pocketcash');
           gtag('event', isDirectStoreItem ? 'click_pc_ebay_item' : 'click_affiliate_card', {
             event_category: isDirectStoreItem ? 'pc_ebay_store' : 'affiliate_epn',
             event_label: `#${cardNum} ${cardPlayer} (${cardTeam})`,
             card_number: cardNum,
             card_player: cardPlayer,
             card_team: cardTeam,
+            link_url: href,
+            transport_type: 'beacon'
+          });
+        } else if (isDirectStoreItem) {
+          gtag('event', 'click_pc_ebay_item', {
+            event_category: 'pc_ebay_store',
+            event_label: label || defaultSetTitle,
+            page_path: window.location.pathname,
             link_url: href,
             transport_type: 'beacon'
           });

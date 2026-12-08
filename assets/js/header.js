@@ -22,6 +22,7 @@
   } else if (/\/(consignment|sell-cards)(\.html)?$/.test(path)) {
     active = 'consignment';
   }
+  var homeHref = base ? base : './';
 
   function desktopLinkClass(key, extra) {
     var baseCls = active === key
@@ -48,19 +49,19 @@
   var headerHtml = [
     '<header id="pcSiteHeader" class="sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-lg border-b border-brand-border">',
     '  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">',
-    '    <a href="' + base + 'index.html" class="flex items-center space-x-3 shrink-0 group">',
+    '    <a href="' + homeHref + '" class="flex items-center space-x-3 shrink-0 group">',
     '      <img src="' + base + 'assets/images/logo.png" alt="Pocket Cash Cards Logo" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300">',
     '    </a>',
     '',
     '    <!-- Desktop Nav -->',
     '    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-bold text-slate-200 whitespace-nowrap">',
-    '      <a href="' + base + 'index.html" class="' + desktopLinkClass('home') + '"' + ariaCurrent('home') + '>Home</a>',
+    '      <a href="' + homeHref + '" class="' + desktopLinkClass('home') + '"' + ariaCurrent('home') + '>Home</a>',
     '      <a href="' + base + 'shop.html" class="' + desktopLinkClass('shop', 'flex items-center gap-1.5') + '"' + ariaCurrent('shop') + '>',
     '        <span>Shop</span>',
     '        <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-bold px-1.5 py-0.5 rounded-full border border-brand-primary/30">Live</span>',
     '      </a>',
     '      <a href="' + base + 'supplies.html" class="' + desktopLinkClass('supplies') + '"' + ariaCurrent('supplies') + '>Shop Supplies</a>',
-    '      <a href="' + base + 'checklists/index.html" class="' + desktopLinkClass('checklists') + '"' + ariaCurrent('checklists') + '>Checklists &amp; Guides</a>',
+    '      <a href="' + base + 'checklists/" class="' + desktopLinkClass('checklists') + '"' + ariaCurrent('checklists') + '>Checklists &amp; Guides</a>',
     '      <a href="' + base + 'ardmore.html" class="' + desktopLinkClass('ardmore') + '"' + ariaCurrent('ardmore') + '>Ardmore Store</a>',
     '      <a href="' + ebayUrl + '" target="_blank" rel="sponsored noopener noreferrer" class="text-brand-secondary hover:text-brand-secondaryHover transition-colors flex items-center gap-1">',
     '        <span>eBay Store</span>',
@@ -83,7 +84,7 @@
     '',
     '  <!-- Mobile Drawer -->',
     '  <div id="pcMobileMenu" class="hidden lg:hidden bg-brand-navy border-b border-brand-border px-4 pt-3 pb-5 space-y-2">',
-    '    <a href="' + base + 'index.html" class="' + mobileLinkClass('home') + '"' + ariaCurrent('home') + '>Home</a>',
+    '    <a href="' + homeHref + '" class="' + mobileLinkClass('home') + '"' + ariaCurrent('home') + '>Home</a>',
     '    <a href="' + base + 'shop.html" class="' + mobileLinkClass('shop', 'flex items-center justify-between') + '"' + ariaCurrent('shop') + '>',
     '      <span>Shop</span>',
     '      <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-bold px-1.5 py-0.5 rounded-full border border-brand-primary/30">Live</span>',
@@ -92,7 +93,7 @@
     '      <span>Shop Supplies</span>',
     '      <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-mono px-2 py-0.5 rounded-full border border-brand-primary/30">Archival Gear</span>',
     '    </a>',
-    '    <a href="' + base + 'checklists/index.html" class="' + mobileLinkClass('checklists', 'flex items-center justify-between') + '"' + ariaCurrent('checklists') + '>',
+    '    <a href="' + base + 'checklists/" class="' + mobileLinkClass('checklists', 'flex items-center justify-between') + '"' + ariaCurrent('checklists') + '>',
     '      <span>Checklists &amp; Guides</span>',
     '      <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-mono px-2 py-0.5 rounded-full border border-brand-primary/30">96 Sets</span>',
     '    </a>',

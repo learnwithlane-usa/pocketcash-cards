@@ -184,8 +184,11 @@
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <a href="tel:4054597176" class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-black px-5 py-3 rounded-xl shadow-lg transition text-sm inline-flex items-center gap-2">
-              📞 Text / Call (405) 459-7176
+            <a href="sms:4054597176" class="bg-brand-secondary hover:bg-brand-secondaryHover text-white font-black px-5 py-3 rounded-xl shadow-lg transition text-sm inline-flex items-center gap-2">
+              📲 Text Photos (405) 459-7176
+            </a>
+            <a href="tel:4054597176" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-3 rounded-xl border border-slate-700 transition text-sm inline-flex items-center gap-2">
+              📞 Call
             </a>
             <a href="assets/Pocket_Cash_Consignment_Agreement.pdf" target="_blank" download class="bg-brand-primary hover:bg-brand-primaryHover text-slate-950 font-black px-5 py-3 rounded-xl shadow-lg transition text-sm inline-flex items-center gap-2">
               📄 Review Terms &amp; Agreement (PDF)
@@ -203,7 +206,7 @@
             <span class="text-2xl">💼</span>
           </div>
 
-          <form onsubmit="var name=this.c_name.value; var city=this.c_city.value; var count=this.c_count.value; var mode=this.c_mode.value; var cards=this.c_cards.value; window.location.href='sms:4054597176?body=' + encodeURIComponent('Hi Pocket Cash! I want to consign cards locally.\nName: ' + name + '\nTown/County: ' + city + '\nCard Count: ' + count + '\nListing Mode: ' + mode + '\nKey Cards: ' + cards + '\nPlease send/confirm meet-up details!'); return false;" class="space-y-2.5">
+          <form onsubmit="var name=this.c_name.value; var city=this.c_city.value; var count=this.c_count.value; var mode=this.c_mode.value; var cards=this.c_cards.value; if(typeof gtag==='function'){gtag('event','consignment_form_submit',{event_category:'lead_generation',event_label:'SMS Widget: '+mode,transport_type:'beacon'});} window.location.href='sms:4054597176?body=' + encodeURIComponent('Hi Pocket Cash! I want to consign cards locally.\nName: ' + name + '\nTown/County: ' + city + '\nCard Count: ' + count + '\nListing Mode: ' + mode + '\nKey Cards: ' + cards + '\nPlease send/confirm meet-up details!'); return false;" class="space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input type="text" name="c_name" required placeholder="Your Name" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
               <input type="text" name="c_city" required placeholder="Town (e.g., Durant, Sherman)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
@@ -224,7 +227,7 @@
           </form>
 
           <p class="text-[11px] text-slate-400 border-t border-brand-border pt-2.5">
-            📸 <strong class="text-slate-200">Quick Check:</strong> Text 3 photos of your cards to <a href="tel:4054597176" class="text-brand-primary hover:underline font-bold">(405) 459-7176</a> to confirm eligibility before meeting.
+            📸 <strong class="text-slate-200">Quick Check:</strong> Text 3 photos of your cards to <a href="sms:4054597176" class="text-brand-primary hover:underline font-bold">(405) 459-7176</a> to confirm eligibility before meeting.
           </p>
         </div>
 
@@ -412,7 +415,7 @@
           <div class="w-8 h-8 rounded-full bg-brand-primary text-slate-950 font-black text-sm flex items-center justify-center">1</div>
           <h3 class="text-sm font-bold text-white">Text 3 Photos (Zero Paperwork)</h3>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Text photos of your $35+ slabs or singles to <a href="tel:4054597176" class="text-brand-primary font-bold">(405) 459-7176</a>. No forms to print—we confirm comps and set up your local drop-off.
+            Text photos of your $35+ slabs or singles to <a href="sms:4054597176" class="text-brand-primary font-bold">(405) 459-7176</a>. No forms to print—we confirm comps and set up your local drop-off.
           </p>
         </div>
 
@@ -539,7 +542,7 @@
             <span class="text-brand-primary text-xs group-open:rotate-180 transition-transform">▼</span>
           </summary>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2.5">
-            Text photos of your graded slabs ($35+ value) to <a href="tel:4054597176" class="text-brand-primary underline">(405) 459-7176</a> for a quick pre-screen, then drop them off in person at our <a href="ardmore.html" class="text-brand-primary underline">Ardmore shop (Booth #64)</a> or at a scheduled meet-up in Durant, Mead, Madill, Kingston, Sherman, or Denison. No forms to fill out ahead of time—we scan and log everything at handoff with $0 upfront. Slabs selling for <strong>$500.00+</strong> qualify automatically for our <strong>85% High-End Graded tier</strong>, and slabs under $500 keep <strong>75%</strong> of Net Proceeds.
+            Text photos of your graded slabs ($35+ value) to <a href="sms:4054597176" class="text-brand-primary underline">(405) 459-7176</a> for a quick pre-screen, then drop them off in person at our <a href="ardmore.html" class="text-brand-primary underline">Ardmore shop (Booth #64)</a> or at a scheduled meet-up in Durant, Mead, Madill, Kingston, Sherman, or Denison. No forms to fill out ahead of time—we scan and log everything at handoff with $0 upfront. Slabs selling for <strong>$500.00+</strong> qualify automatically for our <strong>85% High-End Graded tier</strong>, and slabs under $500 keep <strong>75%</strong> of Net Proceeds.
           </p>
         </details>
 
@@ -560,8 +563,8 @@
   <footer class="mt-auto bg-slate-950 border-t border-brand-border text-slate-400 text-xs py-8 text-center">
     <div class="max-w-7xl mx-auto px-4 space-y-3">
       <div class="flex flex-wrap justify-center gap-6 text-slate-300 font-semibold text-xs">
-        <a href="index.html" class="hover:text-brand-primary transition">Home</a>
-        <a href="checklists/index.html" class="hover:text-brand-primary transition">Checklists &amp; Guides (96 Sets)</a>
+        <a href="./" class="hover:text-brand-primary transition">Home</a>
+        <a href="checklists/" class="hover:text-brand-primary transition">Checklists &amp; Guides (96 Sets)</a>
         <a href="supplies.html" class="hover:text-brand-primary transition">Shop Supplies</a>
         <a href="shop.html" class="hover:text-brand-primary transition">Shop</a>
         <a href="consignment.html" class="text-brand-primary">Local Consignment</a>

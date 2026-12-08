@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pocket Cash Cards | Sports Card Consignment (Keep 75%–85%), Live Vault &amp; Ardmore Shop</title>
-  <meta name="description" content="Local sports card &amp; slab eBay consignment serving Ardmore, Durant, Madill, Kingston, Sherman &amp; Denison. Keep 75%–85% of net proceeds. Browse live eBay drops, archival supplies, and 96 card checklists.">
+  <title>Pocket Cash Cards | Sports Cards, 96 Niche Checklists &amp; Ardmore OK Card Shop</title>
+  <meta name="description" content="Shop 10,500+ raw &amp; graded sports cards, browse 96 niche card checklists, visit our Ardmore OK Booth #64 shop, or consign $35+ cards locally (keep 75%–85%, $0 upfront).">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="canonical" href="https://getpocketcash.com/">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getpocketcash.com/">
-  <meta property="og:title" content="Pocket Cash Cards – Consign Your Cards (Keep 75%–85%) &amp; Shop Live Drops">
-  <meta property="og:description" content="Texoma local eBay card consignment with Zion case transport, fire-rated safe custody, and Zelle payouts — plus our Ardmore shop and live eBay vault.">
+  <meta property="og:title" content="Pocket Cash Cards | Sports Cards, Checklists &amp; Local Consignment (Keep 75%–85%)">
+  <meta property="og:description" content="Shop 10,500+ raw &amp; graded sports cards, explore 96 niche checklists, visit Ardmore Booth #64, or consign $35+ cards locally with $0 upfront.">
   <meta property="og:image" content="https://getpocketcash.com/assets/images/logo.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://getpocketcash.com/">
-  <meta property="twitter:title" content="Pocket Cash Cards – Consign Your Cards (Keep 75%–85%) &amp; Shop Live Drops">
-  <meta property="twitter:description" content="Texoma local eBay card consignment, live eBay drops, and Ardmore Booth #64.">
+  <meta property="twitter:title" content="Pocket Cash Cards | Sports Cards, Checklists &amp; Local Consignment (Keep 75%–85%)">
+  <meta property="twitter:description" content="Sports cards, 96 niche checklists, Ardmore Booth #64 shop, and $0-upfront Texoma eBay consignment.">
   <meta property="twitter:image" content="https://getpocketcash.com/assets/images/logo.png">
 
   <!-- Display + Clean Sans Fonts -->
@@ -128,7 +128,10 @@
                 <a href="consignment.html" class="bg-brand-primary hover:bg-brand-primaryHover text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full shadow-lg transition">
                   Schedule Local Drop-Off →
                 </a>
-                <a href="#consignment-tiers" class="bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-sm px-6 py-3.5 rounded-full border border-slate-700 transition">
+                <a href="shop.html" class="bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-sm px-6 py-3.5 rounded-full border border-slate-700 transition">
+                  Browse Live Cards
+                </a>
+                <a href="#consignment-tiers" class="text-brand-cream hover:text-white font-semibold text-xs sm:text-sm px-2 py-2 transition underline underline-offset-4">
                   See Commission Tiers
                 </a>
               </div>
@@ -430,7 +433,7 @@
               </div>
             </a>
 
-            <a href="checklists/index.html" class="relative rounded-3xl overflow-hidden border border-brand-border hover:border-brand-primary transition group min-h-[250px] flex flex-col justify-end p-6 bg-brand-card">
+            <a href="checklists/" class="relative rounded-3xl overflow-hidden border border-brand-border hover:border-brand-primary transition group min-h-[250px] flex flex-col justify-end p-6 bg-brand-card">
               <picture class="absolute inset-0">
                 <source srcset="assets/images/factory_sets_collage.webp" type="image/webp">
                 <img src="assets/images/factory_sets_collage.jpg" alt="Collage of factory-sealed sports trading card complete set boxes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -650,7 +653,7 @@
       <div class="text-center space-y-2">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Local Consignment Review</span>
         <h2 class="font-display text-4xl sm:text-5xl text-white uppercase">Ready to Consign Your Cards?</h2>
-        <p class="text-sm text-slate-400">Tell us what you have or text 3 photos to <a href="tel:4054597176" class="text-brand-primary font-bold hover:underline">(405) 459-7176</a>.</p>
+        <p class="text-sm text-slate-400">Tell us what you have or <a href="sms:4054597176" class="text-brand-primary font-bold hover:underline">text 3 photos to (405) 459-7176</a>.</p>
       </div>
 
       <form id="appraisalForm" onsubmit="handleAppraisalSubmit(event)" class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
@@ -674,8 +677,11 @@
         <textarea id="cardHighlights" rows="3" placeholder="Key players, years, cert numbers, or sets (e.g., PSA 10 rookies, 1960s Topps stars, numbered autos) *" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary"></textarea>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <button type="submit" class="bg-brand-primary hover:bg-brand-primaryHover text-slate-950 font-bold text-sm px-7 py-3 rounded-full shadow-lg transition">
-            Submit Consignment Inquiry
+          <button type="button" onclick="handleAppraisalSms()" class="bg-brand-primary hover:bg-brand-primaryHover text-slate-950 font-bold text-sm px-7 py-3 rounded-full shadow-lg transition">
+            📲 Text Details (SMS)
+          </button>
+          <button type="submit" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm px-6 py-3 rounded-full border border-slate-700 transition">
+            ✉️ Send via Email
           </button>
           <a href="consignment.html" class="text-sm font-bold text-slate-300 hover:text-brand-primary transition px-3 py-2">
             Full Terms &amp; Calculator →
@@ -683,7 +689,7 @@
         </div>
 
         <div id="appraisalSuccess" class="hidden p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center">
-          Opening your email app to send details to Pocket Cash!
+          Opening your messaging app to send details to Pocket Cash!
         </div>
       </form>
 
@@ -698,7 +704,7 @@
         <div class="space-y-2.5">
           <h4 class="text-white font-bold text-sm uppercase tracking-wider">Quick Links</h4>
           <div class="flex flex-col space-y-1.5">
-            <a href="index.html" class="hover:text-white transition">Home</a>
+            <a href="./" class="hover:text-white transition">Home</a>
             <a href="consignment.html" class="text-brand-primary font-bold hover:underline">Local Consignment</a>
             <a href="shop.html" class="hover:text-white transition">Live Card Vault</a>
             <a href="ardmore.html" class="hover:text-white transition">Ardmore Shop (#64)</a>
@@ -708,7 +714,7 @@
         <div class="space-y-2.5">
           <h4 class="text-white font-bold text-sm uppercase tracking-wider">Collector Resources</h4>
           <div class="flex flex-col space-y-1.5">
-            <a href="checklists/index.html" class="hover:text-white transition">Checklists &amp; Value Guides (96 Sets)</a>
+            <a href="checklists/" class="hover:text-white transition">Checklists &amp; Value Guides (96 Sets)</a>
             <a href="supplies.html" class="hover:text-white transition">Archival Supplies Guide</a>
             <a href="https://mailchi.mp/e4605a56db23/pocket-cash-cards" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">VIP Collector's Club ↗</a>
           </div>
@@ -853,26 +859,55 @@
       });
     }
 
-    // Consignment Inquiry Mailto Handler
-    function handleAppraisalSubmit(e) {
-      e.preventDefault();
+    // Consignment Inquiry Handlers (SMS + Mailto)
+    function buildAppraisalMessage() {
       const type = document.getElementById('cardType').value;
       const qty = document.getElementById('cardQty').value;
       const highlights = document.getElementById('cardHighlights').value;
       const location = document.getElementById('sellerLocation').value;
       const contact = document.getElementById('sellerContact').value;
-
-      const subject = encodeURIComponent('Card Consignment Review Request: ' + type);
-      const body = encodeURIComponent(
-        'Hello David,\n\nI would like to consign cards with Pocket Cash:\n\n' +
+      return (
+        'Hello David, I would like to consign cards with Pocket Cash:\n' +
         '• Era / Type: ' + type + '\n' +
         '• Approximate Count: ' + qty + '\n' +
         '• Key Highlights: ' + highlights + '\n' +
         '• Name & Town: ' + location + '\n' +
         '• Contact: ' + contact + '\n'
       );
+    }
 
-      document.getElementById('appraisalSuccess').classList.remove('hidden');
+    function handleAppraisalSms() {
+      const form = document.getElementById('appraisalForm');
+      if (form && !form.reportValidity()) return;
+      const type = document.getElementById('cardType').value;
+      if (typeof gtag === 'function') {
+        gtag('event', 'consignment_form_submit', {
+          event_category: 'lead_generation',
+          event_label: 'SMS: ' + type,
+          transport_type: 'beacon'
+        });
+      }
+      const status = document.getElementById('appraisalSuccess');
+      status.textContent = 'Opening your text/SMS app to send details to Pocket Cash!';
+      status.classList.remove('hidden');
+      window.location.href = 'sms:4054597176?body=' + encodeURIComponent(buildAppraisalMessage());
+    }
+
+    function handleAppraisalSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('cardType').value;
+      const subject = encodeURIComponent('Card Consignment Review Request: ' + type);
+      const body = encodeURIComponent(buildAppraisalMessage());
+      if (typeof gtag === 'function') {
+        gtag('event', 'consignment_form_submit', {
+          event_category: 'lead_generation',
+          event_label: 'Email: ' + type,
+          transport_type: 'beacon'
+        });
+      }
+      const status = document.getElementById('appraisalSuccess');
+      status.textContent = 'Opening your email app to send details to Pocket Cash!';
+      status.classList.remove('hidden');
       window.location.href = 'mailto:info@getpocketcash.com?subject=' + subject + '&body=' + body;
     }
   </script>
