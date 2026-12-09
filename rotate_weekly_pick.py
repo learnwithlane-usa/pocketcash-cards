@@ -155,7 +155,8 @@ def render_pick_html(pick: Dict[str, Any], week_label: str) -> str:
 
 
 def run_git(cmd: List[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=str(SITE_DIR), capture_output=True, text=True)
+    full_cmd = [cmd[0], "-c", "http.sslBackend=openssl", *cmd[1:]] if cmd and cmd[0] == "git" else cmd
+    return subprocess.run(full_cmd, cwd=str(SITE_DIR), capture_output=True, text=True)
 
 
 def main() -> int:
