@@ -3,7 +3,7 @@ import re
 
 site_dir = r"C:\Users\dee\.gemini\antigravity\scratch\pocketcash-site"
 
-for html_file in ["index.html", "ardmore.html", "shop.html"]:
+for html_file in ["index.html", "ardmore.html", "shop.html", "supplies.html", "pick.html"]:
     fpath = os.path.join(site_dir, html_file)
     with open(fpath, "r", encoding="utf-8") as f:
         content = f.read()
