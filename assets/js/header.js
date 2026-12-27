@@ -50,7 +50,7 @@
       '.pc-topbar-social{display:inline-flex;align-items:center;gap:0.65rem;flex-shrink:0;}',
       '.pc-topbar-social a{color:#e2e8f0;display:inline-flex;align-items:center;opacity:0.85;transition:opacity .15s,color .15s;}',
       '.pc-topbar-social a:hover{opacity:1;color:#7bbe81;}',
-      '.pc-topbar-msg{text-align:center;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.45rem;line-height:1.3;}',
+      '.pc-topbar-msg{text-align:center;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0.25rem;line-height:1.3;}',
       '.pc-topbar-msg strong{color:#eed9a5;margin-right:0.2em;font-weight:700;}',
       '.pc-topbar-msg .sep{opacity:0.45;}',
       '.pc-topbar-spacer{width:64px;flex-shrink:0;}',
@@ -97,8 +97,6 @@
       '.pc-mobile-menu a.pc-mobile-consign:hover{background:#fa7a62;color:#ffffff;}',
       '.pc-mobile-sub{padding-left:0.9rem;display:grid;gap:0.15rem;}',
       '.pc-mobile-sub[hidden]{display:none;}',
-      '.pc-aff-strip{background:#0b0e13;border-bottom:1px solid rgba(38,48,66,0.55);padding:0.26rem 1rem;text-align:center;font-size:11px;color:#94a3b8;font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}',
-      '.pc-aff-strip strong{color:#eed9a5;}',
       '@media (max-width:1180px){.pc-nav-item{padding:0 0.95rem;font-size:0.86rem;}.pc-nav-consign-cta{padding:0 1.15rem;}}',
       '@media (max-width:960px){.pc-nav-row{display:none;}.pc-mobile-btn{display:inline-flex;}.pc-topbar-spacer,.pc-topbar-social{display:none;}.pc-main-inner{flex-wrap:wrap;gap:0.75rem;padding:0.65rem 1rem;}.pc-logo{height:44px;}.pc-hdr-search{order:3;flex:1 1 100%;max-width:none;}}'
     ].join('\n');
@@ -118,10 +116,8 @@
     '          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>',
     '        </a>',
     '      </div>',
-    '      <div class="pc-topbar-msg">',
-    '        <span><strong>FREE TRACKED SHIPPING</strong> on every direct order — no minimum</span>',
-    '        <span class="sep">•</span>',
-    '        <span>Ships within 3 business days</span>',
+    '      <div class="pc-topbar-msg" aria-label="Affiliate disclosure">',
+    '        <span><strong>Affiliate Disclosure:</strong> ' + affText + '</span>',
     '      </div>',
     '      <div class="pc-topbar-spacer" aria-hidden="true"></div>',
     '    </div>',
@@ -209,8 +205,7 @@
     '    </div>',
     '    <a href="' + base + 'consignment.html" class="pc-mobile-consign">Consign With Us</a>',
     '  </div>',
-    '</header>',
-    '<div aria-label="Affiliate disclosure" class="pc-aff-strip"><span><strong>Affiliate Disclosure:</strong> ' + affText + '</span></div>'
+    '</header>'
   ].join('\n');
 
   if (scriptEl && scriptEl.parentNode) {
