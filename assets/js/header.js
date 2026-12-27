@@ -43,6 +43,7 @@
   }
 
   var ebayUrl = 'https://www.ebay.com/str/pocketcash?mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5339204284&customid=nav_ebay_store&toolid=10001&mkevt=1';
+  var directShopUrl = 'https://shop.getpocketcash.com/';
 
   var affText = 'As an eBay Partner Network Affiliate and Amazon Associate, Pocket Cash earns from qualifying purchases.';
 
@@ -59,6 +60,10 @@
     '      <a href="' + base + 'shop.html" class="' + desktopLinkClass('shop', 'flex items-center gap-1.5') + '"' + ariaCurrent('shop') + '>',
     '        <span>Shop</span>',
     '        <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-bold px-1.5 py-0.5 rounded-full border border-brand-primary/30">Live</span>',
+    '      </a>',
+    '      <a href="' + directShopUrl + '" class="hover:text-brand-primary transition-colors flex items-center gap-1.5">',
+    '        <span>Direct Drops</span>',
+    '        <span class="hidden xl:inline-block text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded-full border border-emerald-500/30">Free Ship</span>',
     '      </a>',
     '      <a href="' + base + 'supplies.html" class="' + desktopLinkClass('supplies') + '"' + ariaCurrent('supplies') + '>Shop Supplies</a>',
     '      <a href="' + base + 'checklists/" class="' + desktopLinkClass('checklists') + '"' + ariaCurrent('checklists') + '>Checklists &amp; Guides</a>',
@@ -88,6 +93,10 @@
     '    <a href="' + base + 'shop.html" class="' + mobileLinkClass('shop', 'flex items-center justify-between') + '"' + ariaCurrent('shop') + '>',
     '      <span>Shop</span>',
     '      <span class="text-[10px] bg-brand-primary/20 text-brand-primary font-bold px-1.5 py-0.5 rounded-full border border-brand-primary/30">Live</span>',
+    '    </a>',
+    '    <a href="' + directShopUrl + '" class="block py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-brand-primary font-bold text-sm flex items-center justify-between">',
+    '      <span>Direct Graded Drops</span>',
+    '      <span class="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">Free Ship</span>',
     '    </a>',
     '    <a href="' + base + 'supplies.html" class="' + mobileLinkClass('supplies', 'flex items-center justify-between') + '"' + ariaCurrent('supplies') + '>',
     '      <span>Shop Supplies</span>',
