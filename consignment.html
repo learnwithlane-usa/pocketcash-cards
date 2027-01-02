@@ -206,11 +206,13 @@
             <span class="text-2xl">💼</span>
           </div>
 
-          <form onsubmit="var name=this.c_name.value; var city=this.c_city.value; var count=this.c_count.value; var mode=this.c_mode.value; var cards=this.c_cards.value; if(typeof gtag==='function'){gtag('event','consignment_form_submit',{event_category:'lead_generation',event_label:'SMS Widget: '+mode,transport_type:'beacon'});} window.location.href='sms:4054597176?body=' + encodeURIComponent('Hi Pocket Cash! I want to consign cards locally.\nName: ' + name + '\nTown/County: ' + city + '\nCard Count: ' + count + '\nListing Mode: ' + mode + '\nKey Cards: ' + cards + '\nPlease send/confirm meet-up details!'); return false;" class="space-y-2.5">
+          <form id="consignWidgetForm" onsubmit="return handleConsignWidgetSubmit(this);" class="space-y-2.5">
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input type="text" name="c_name" required placeholder="Your Name" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
               <input type="text" name="c_city" required placeholder="Town (e.g., Durant, Sherman)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
             </div>
+            <input type="text" name="c_contact" required placeholder="Phone Number or Email *" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input type="number" name="c_count" min="1" max="500" required placeholder="# of Cards ($35+ ea)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
               <select name="c_mode" aria-label="Preferred listing format" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-primary">
@@ -222,9 +224,44 @@
             </div>
             <textarea name="c_cards" rows="2" required placeholder="Examples (e.g., PSA 10 rookies, vintage 1960s stars, #/d parallels)..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary"></textarea>
             <button type="submit" class="w-full bg-brand-primary hover:bg-brand-primaryHover text-slate-950 font-black text-xs sm:text-sm py-3 rounded-xl shadow-md transition">
-              📲 Text Details to Schedule Meet-Up
+              📲 Send Request &amp; Schedule Meet-Up
             </button>
+            <div id="consignWidgetStatus" class="hidden p-2.5 rounded-lg border text-xs font-bold text-center"></div>
           </form>
+          <script src="assets/js/consignment-capture.js"></script>
+          <script>
+            function handleConsignWidgetSubmit(form) {
+              var name = form.c_name.value;
+              var city = form.c_city.value;
+              var contact = form.c_contact.value;
+              var count = form.c_count.value;
+              var mode = form.c_mode.value;
+              var cards = form.c_cards.value;
+              var msg = 'Hi Pocket Cash! I want to consign cards locally.\n' +
+                'Name: ' + name + '\nTown/County: ' + city + '\nContact: ' + contact +
+                '\nCard Count: ' + count + '\nListing Mode: ' + mode + '\nKey Cards: ' + cards +
+                '\nPlease send/confirm meet-up details!';
+              window.pcCaptureConsignment({
+                payload: {
+                  source_page: 'consignment.html',
+                  action: 'widget_submit',
+                  name: name,
+                  city: city,
+                  contact: contact,
+                  count: count,
+                  mode: mode,
+                  highlights: cards,
+                  website_url: (form.website_url || {}).value || ''
+                },
+                statusEl: document.getElementById('consignWidgetStatus'),
+                smsText: msg,
+                mailSubject: 'Local Consignment Request: ' + name + ' (' + city + ')',
+                mailBody: msg,
+                preferChannel: 'sms'
+              });
+              return false;
+            }
+          </script>
 
           <p class="text-[11px] text-slate-400 border-t border-brand-border pt-2.5">
             📸 <strong class="text-slate-200">Quick Check:</strong> Text 3 photos of your cards to <a href="sms:4054597176" class="text-brand-primary hover:underline font-bold">(405) 459-7176</a> to confirm eligibility before meeting.

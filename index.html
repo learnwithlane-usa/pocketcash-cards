@@ -669,6 +669,7 @@
       </div>
 
       <form id="appraisalForm" onsubmit="handleAppraisalSubmit(event)" class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 space-y-4 shadow-xl">
+        <input type="text" id="appraisalHp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <input type="text" id="sellerLocation" placeholder="Your Name &amp; Town (e.g., Durant, Ardmore, Sherman) *" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
           <input type="text" id="sellerContact" placeholder="Phone Number or Email *" required class="w-full bg-brand-dark border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-primary">
@@ -892,37 +893,49 @@
     function handleAppraisalSms() {
       const form = document.getElementById('appraisalForm');
       if (form && !form.reportValidity()) return;
-      const type = document.getElementById('cardType').value;
-      if (typeof gtag === 'function') {
-        gtag('event', 'consignment_form_submit', {
-          event_category: 'lead_generation',
-          event_label: 'SMS: ' + type,
-          transport_type: 'beacon'
-        });
-      }
-      const status = document.getElementById('appraisalSuccess');
-      status.textContent = 'Opening your text/SMS app to send details to Pocket Cash!';
-      status.classList.remove('hidden');
-      window.location.href = 'sms:4054597176?body=' + encodeURIComponent(buildAppraisalMessage());
+      const msg = buildAppraisalMessage();
+      window.pcCaptureConsignment({
+        payload: {
+          source_page: 'index.html',
+          action: 'sms_button',
+          name: document.getElementById('sellerLocation').value,
+          city: document.getElementById('sellerLocation').value,
+          contact: document.getElementById('sellerContact').value,
+          count: document.getElementById('cardQty').value,
+          mode: document.getElementById('cardType').value,
+          highlights: document.getElementById('cardHighlights').value,
+          website_url: (document.getElementById('appraisalHp') || {}).value || ''
+        },
+        statusEl: document.getElementById('appraisalSuccess'),
+        smsText: msg,
+        preferChannel: 'sms'
+      });
     }
 
     function handleAppraisalSubmit(e) {
       e.preventDefault();
       const type = document.getElementById('cardType').value;
-      const subject = encodeURIComponent('Card Consignment Review Request: ' + type);
-      const body = encodeURIComponent(buildAppraisalMessage());
-      if (typeof gtag === 'function') {
-        gtag('event', 'consignment_form_submit', {
-          event_category: 'lead_generation',
-          event_label: 'Email: ' + type,
-          transport_type: 'beacon'
-        });
-      }
-      const status = document.getElementById('appraisalSuccess');
-      status.textContent = 'Opening your email app to send details to Pocket Cash!';
-      status.classList.remove('hidden');
-      window.location.href = 'mailto:info@getpocketcash.com?subject=' + subject + '&body=' + body;
+      const msg = buildAppraisalMessage();
+      window.pcCaptureConsignment({
+        payload: {
+          source_page: 'index.html',
+          action: 'email_submit',
+          name: document.getElementById('sellerLocation').value,
+          city: document.getElementById('sellerLocation').value,
+          contact: document.getElementById('sellerContact').value,
+          count: document.getElementById('cardQty').value,
+          mode: type,
+          highlights: document.getElementById('cardHighlights').value,
+          website_url: (document.getElementById('appraisalHp') || {}).value || ''
+        },
+        statusEl: document.getElementById('appraisalSuccess'),
+        smsText: msg,
+        mailSubject: 'Card Consignment Review Request: ' + type,
+        mailBody: msg,
+        preferChannel: 'email'
+      });
     }
   </script>
+  <script src="assets/js/consignment-capture.js"></script>
 </body>
 </html>
